@@ -11,9 +11,11 @@
 |              Battleship                                                   |
 └───────────────────────────────────────────────────────────────────────────┘
 """ 
+
 def color_text(text, color_name):
     """
-    Print the given text in a specified color.
+    Description:
+        Print the given text in a specified color.
     
     Args:
         text (str): The text to be printed.
@@ -37,7 +39,8 @@ def color_text(text, color_name):
 
 def print_colored_text(text, color): 
     '''
-    Prints the given text in a specified color
+    Description:
+        Prints the given text in a specified color
 
     Args:
         text (str): The text to be printed
@@ -51,7 +54,8 @@ def print_colored_text(text, color):
 
 def input_colored_text(text, color):   
     '''
-    Prompts the user for input with colored text.
+    Description:
+        Prompts the user for input with colored text.
     
     Args:
         text (str): The prompt text to display to the user
@@ -63,7 +67,8 @@ def input_colored_text(text, color):
 
 def display_board_shoot(board_shoot):
     '''
-    Displays the 5x5 grid board
+    Description:
+        Displays the 5x5 grid board
 
     Args:
         board_shoot (list): 5x5 grid containing strings
@@ -85,7 +90,8 @@ def display_board_shoot(board_shoot):
 
 def display_board_choose(board_choose):
     '''
-    Displays the 5x5 grid board
+    Description:
+        Displays the 5x5 grid board
     
     Args:
         board_choose (list): 5x5 grid containing strings
@@ -107,7 +113,8 @@ def display_board_choose(board_choose):
 
 def is_valid_cell(board_shoot, row, column):
     '''
-    Checks if the cell is valid (not already taken) for the player to choose
+    Description:
+        Checks if the cell is valid (not already taken) for the player to choose
     
     Args:
         board_shoot (list): 5x5 grid containing strings
@@ -123,7 +130,8 @@ def is_valid_cell(board_shoot, row, column):
 
 def place_ships(board_choose, player):
     '''
-    Gets the designated player to place their ship position on the board 
+    Description:
+        Gets the designated player to place their ship position on the board 
 
     Args:
         board_choose (list): 5x5 grid containing strings                                    
@@ -204,7 +212,8 @@ def place_ships(board_choose, player):
 
 def get_player_move(board_shoot, opponent_board, player):
     '''
-    Gets the designated player to choose a position on the board 
+    Description:
+        Gets the designated player to choose a position on the board 
 
     Args:
         board_shoot (list): 5x5 grid containing strings
@@ -287,7 +296,8 @@ def get_player_move(board_shoot, opponent_board, player):
 
 def report_result(result):
     '''
-    Reports the result of the player's move (hit or miss)
+    Description:
+        Reports the result of the player's move (hit or miss)
     
     Args:
         result (bool): True if the player hit a ship, False if the player missed
@@ -301,7 +311,8 @@ def report_result(result):
     
 def ships_remaining(board_shoot):
     '''
-    Counts the number of ships remaining on the board
+    Description:
+        Counts the number of ships remaining on the board
     
     Args:
         board_shoot (list): 5x5 grid containing strings
@@ -317,7 +328,8 @@ def ships_remaining(board_shoot):
 
 def is_game_over(p1_turns, p2_turns, p1_shipsLeft, p2_shipsLeft):
     '''
-    Checks if the game is over based on the number of turns left and the number of ships remaining for each player
+    Description:
+        Checks if the game is over based on the number of turns left and the number of ships remaining for each player
     
     Args:
         p1_turns (int): The number of turns left for player 1
@@ -337,7 +349,9 @@ def is_game_over(p1_turns, p2_turns, p1_shipsLeft, p2_shipsLeft):
     
 def choose_player():
     '''
-    Chooses who is player 1 and player 2 )
+    Description:
+        Chooses who is player 1 and player 2 
+
     Args:
         None
     Return:
@@ -351,7 +365,9 @@ def choose_player():
 
 def reset_board(board):
     '''
-    Resets the board to its initial state with all cells marked as "-"
+    Description:
+        Resets the board to its initial state with all cells marked as "-"
+
     Args:
         board (list): 5x5 grid containing strings
     Returns:
