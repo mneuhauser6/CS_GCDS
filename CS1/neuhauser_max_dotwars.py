@@ -5,7 +5,8 @@
 │ Name: Max Neuhauser                                                       │
 | Course: CS2                                                               |
 │ Log: 1.0 MN                                                               |
-| Bugs:                                                                     │
+| Bugs: Players can enter blank names and invalid inputs, Ships_remaining   │
+│        always assumes there are five ships                                │
 │ Description: Numerous functions that replicate a simplified game of       |
 |              Battleship                                                   |
 └───────────────────────────────────────────────────────────────────────────┘
@@ -65,7 +66,7 @@ def display_board_shoot(board_shoot):
     Displays the 5x5 grid board
 
     Args:
-        board (list): 5x5 grid containing strings
+        board_shoot (list): 5x5 grid containing strings
     Prints:
         Dot Wars board layout
     '''
@@ -87,7 +88,7 @@ def display_board_choose(board_choose):
     Displays the 5x5 grid board
     
     Args:
-        board (list): 5x5 grid containing strings
+        board_choose (list): 5x5 grid containing strings
     Prints:
         Dot Wars board layout
     '''
@@ -109,13 +110,13 @@ def is_valid_cell(board_shoot, row, column):
     Checks if the cell is valid (not already taken) for the player to choose
     
     Args:
-        board (list): 5x5 grid containing strings
+        board_shoot (list): 5x5 grid containing strings
         row (int): The row index of the cell to check
         column (int): The column index of the cell to check
     Returns:
         bool: True if the cell is valid (not already taken), False otherwise
     '''
-    if board_shoot[row][column] == "-":
+    if board_shoot[row][column] == "-":                                 
         return True
     else:
         return False
@@ -125,13 +126,13 @@ def place_ships(board_choose, player):
     Gets the designated player to place their ship position on the board 
 
     Args:
-        board (list): 5x5 grid containing strings                                    
+        board_choose (list): 5x5 grid containing strings                                    
         player (str): The current player (1 or 2) who is making a move
     Return:
-        board (list): Updated board with the players chosen move
+        board_choose (list): Updated board with the players chosen move
     '''
     count = 0
-    while count < 5:
+    while count < 5:                                                                                           # Loops until the player has placed all five ships. Begins at zero and does not include the number 5
         try:
             display_board_choose(board_choose)
             choice = input(f"It is now {player}'s turn, please enter your five desired ship placement (e.g. A1, B3, C5, etc.): ").lower()
@@ -206,10 +207,11 @@ def get_player_move(board_shoot, opponent_board, player):
     Gets the designated player to choose a position on the board 
 
     Args:
-        board (list): 5x5 grid containing strings                                    
+        board_shoot (list): 5x5 grid containing strings
+        opponent_board (list): 5x5 grid containing the opponent's ship positions
         player (str): The current player (1 or 2) who is making a move
     Return:
-        board (list): Updated board with the players chosen move
+        board_shoot (list): Updated board with the players chosen move
     '''
     while True:
         display_board_shoot(board_shoot)
@@ -273,10 +275,10 @@ def get_player_move(board_shoot, opponent_board, player):
                 if opponent_board[row][column] == "⛴":
                     opponent_board[row][column] = "X"
                     board_shoot[row][column] = "X"
-                    return board_shoot, True # true means the player hit --> define in main
+                    return board_shoot, True                                                                   # Return the updated board and a True value that indicates a hit
                 else:
                     board_shoot[row][column] = "O"
-                    return board_shoot, False # false means the player missed --> define in main
+                    return board_shoot, False                                                                  # Return the updated board and a False value that indicates a miss
             else:
                 print("that spot is already taken. Choose another spot.")
 
@@ -290,26 +292,26 @@ def report_result(result):
     Args:
         result (bool): True if the player hit a ship, False if the player missed
     Returns:
-        None
+        str: A message indicating whether the player "hit a ship!" or "missed!"
     '''
-    if result == True:
-        print("You hit a ship!")
+    if result == True:                     
+        return "You hit a ship!"  
     else:
-        print("You missed!")
-
+        return "You missed!"  
+    
 def ships_remaining(board_shoot):
     '''
     Counts the number of ships remaining on the board
     
     Args:
-        board (list): 5x5 grid containing strings
+        board_shoot (list): 5x5 grid containing strings
     Returns:
         shipsLeft (int): The number of ships remaining on the board
     '''
     shipsLeft = 5
     for row in range(0, 5):
         for col in range(0, 5):
-            if board_shoot[row][col] == "X":
+            if board_shoot[row][col] == "X":                                                                   # If the cell contains an "X", it means a ship has been hit
                 shipsLeft -= 1
     return shipsLeft
 
@@ -325,7 +327,7 @@ def is_game_over(p1_turns, p2_turns, p1_shipsLeft, p2_shipsLeft):
     Returns:
         bool: True if the game is over, False otherwise
     '''
-    if p1_turns == 0 and p2_turns == 0:
+    if p1_turns == 0 and p2_turns == 0: 
         return True
     elif p1_shipsLeft == 0 or p2_shipsLeft == 0:
         return True
@@ -385,7 +387,7 @@ def main():
                 [ '-' , '-' , '-' , '-' , '-' ],
                 [ '-' , '-' , '-' , '-' , '-' ]]
     
-    p1_name, p2_name = choose_player()
+    p1_name, p2_name = choose_player()                                                                         # Get the names of player 1 and player 2
 
     print(f"Welcome to Dot Wars, {p1_name} and {p2_name}!")
 
@@ -393,7 +395,7 @@ def main():
     p1_ships = place_ships(p1_ships, p1_name)
 
     input("Please press enter to clear the screen and pass the computer to Player 2.")
-    print("\n" * 100) # clears the screen
+    print("\n" * 100)                                                                                          # Clears the screen by inserting 100 new lines
 
     print("Player 2, please choose your five ship locations.")
     p2_ships = place_ships(p2_ships, p2_name)
@@ -409,9 +411,9 @@ def main():
     p2_shipsLeft = 5
 
     while not is_game_over(p1_turns, p2_turns, p1_shipsLeft, p2_shipsLeft):
-        if turns % 2 == 1:                                                                                 # if the number of turns is odd (% 2 == 1), it is player 1's turn. If the number of turns is even, it is player 2's turn.
-            current_player_name = p1_name
-            current_board = p1_shoot
+        if turns % 2 == 1:                                                                                     # if the number of turns is odd (% 2 == 1), it is player 1's turn. If the number of turns is even, it is player 2's turn.
+            current_player_name = p1_name 
+            current_board = p1_shoot 
             opponent_board = p2_ships
 
             if p1_turns == 0:
@@ -439,9 +441,10 @@ def main():
 
         print(f"\n it is now {current_player_name}'s turn. \n You have {turnsLeft} turns left and your opponent has {opponent_shipsLeft} ships remaining.")
 
-        current_board, result = get_player_move(current_board, opponent_board, current_player_name)
+        current_board, result = get_player_move(current_board, opponent_board, current_player_name)            # Get the updated board and result of the player's move
 
-        report_result(result)
+        result_message = report_result(result)
+        print(result_message)
 
         if turns % 2 == 1: 
             p1_shoot = current_board
@@ -454,14 +457,14 @@ def main():
 
         turns += 1
 
-    print("The game is now over. Thank you for playing Dot Wars!")
+    print("Thank you for playing Dot Wars! The game is now over.")
 
-    p1_found = 5 - p2_shipsLeft
-    p2_found = 5 - p1_shipsLeft
+    p1_found = 5 - p2_shipsLeft                                                                                # Calculates the number of ships found by player 1 by subtracting the number of ships left for player 2 from the total number of ships (5)
+    p2_found = 5 - p1_shipsLeft 
 
     print(f"{p1_name} found {p1_found} of {p2_name}'s ships.\n{p2_name} found {p2_found} of {p1_name}'s ships.") 
 
-    if p1_found > p2_found:
+    if p1_found > p2_found:                                                                                    # If player 1 found more ships than player 2 then player 1 as the winner
         print(f"{p1_name} is the winner!")
     elif p2_found > p1_found:
         print(f"{p2_name} is the winner!")
