@@ -408,70 +408,70 @@ def main():
     print(f"Welcome to Dot Wars, {p1_name} and {p2_name}!")
 
     print("Player 1, please choose your five ship locations.")
-    p1_ships = place_ships(p1_ships, p1_name)
+    p1_ships = place_ships(p1_ships, p1_name)                                                                  # Get the ship locations for player 1
 
     input("Please press enter to clear the screen and pass the computer to Player 2.")
     print("\n" * 100)                                                                                          # Clears the screen by inserting 100 new lines
 
     print("Player 2, please choose your five ship locations.")
-    p2_ships = place_ships(p2_ships, p2_name)
+    p2_ships = place_ships(p2_ships, p2_name)                                                                  # Get the ship locations for player 2
 
     input("Both players have placed their ships. Please press enter to clear the screen and begin the game of Dot Wars.")
     print("\n" * 100)
 
-    turns = 1
-    p1_turns = 10
-    p2_turns = 10
+    turns = 1                                                                                                  # First turn for the player
+    p1_turns = 10                                                                                              # Maximum amount of turns for player 1
+    p2_turns = 10                                                                                              # Maximum amount of turns for player 2
 
-    p1_shipsLeft = 5
-    p2_shipsLeft = 5
+    p1_shipsLeft = 5                                                                                           # Maximum amount of ships for player 1   
+    p2_shipsLeft = 5                                                                                           # Maximum amount of ships for player 2                                   
 
     while not is_game_over(p1_turns, p2_turns, p1_shipsLeft, p2_shipsLeft):
         if turns % 2 == 1:                                                                                     # if the number of turns is odd (% 2 == 1), it is player 1's turn. If the number of turns is even, it is player 2's turn.
-            current_player_name = p1_name 
-            current_board = p1_shoot 
-            opponent_board = p2_ships
+            current_player_name = p1_name                                                                      # Set the current player name to player 1's name                                      
+            current_board = p1_shoot                                                                           # Set the current board to player 1's shooting board
+            opponent_board = p2_ships                                                                          # Set player 1's opponent board to player 2's ship board
 
-            if p1_turns == 0:
+            if p1_turns == 0:                                                                                  # If player 1 has no turns left, add one to the turn counter and continue to the next section of the loop
                 turns += 1
                 continue
 
-            turnsLeft = p1_turns
-            opponent_shipsLeft = p2_shipsLeft
+            turnsLeft = p1_turns                                                                               # Set the number of turns Left to player 1's remaining turns
+            opponent_shipsLeft = p2_shipsLeft                                                                  # Set the number of opponent ships left to player 2's remaining ships
 
         else:
-            current_player_name = p2_name
-            current_board = p2_shoot
-            opponent_board = p1_ships
+            current_player_name = p2_name                                                                      # Set the current player name to player 2's name
+            current_board = p2_shoot                                                                           # Set the current board to player 2's shooting board
+            opponent_board = p1_ships                                                                          # Set player 2's opponent board to player 1's ship board
 
-            if p2_turns == 0:
+            if p2_turns == 0:                                                                                  # If player 2 has no turns left, add one to the turn counter and continue to the next section of the loop
                 turns += 1
                 continue
 
-            turnsLeft = p2_turns
-            opponent_shipsLeft = p1_shipsLeft
+            turnsLeft = p2_turns                                                                               # Set the number of turns Left to player 2's remaining turns
+            opponent_shipsLeft = p1_shipsLeft                                                                  # Set the number of opponent ships left to player 1's remaining ships
 
         input(f"\n Pass the computer to {current_player_name}. Press enter when you are ready.")
-        print("\n" * 100) 
+        print("\n" * 100)                                                                                      # Clears the screen by inserting 100 new lines
 
 
         print(f"\n it is now {current_player_name}'s turn. \n You have {turnsLeft} turns left and your opponent has {opponent_shipsLeft} ships remaining.")
 
         current_board, result = get_player_move(current_board, opponent_board, current_player_name)            # Get the updated board and result of the player's move
 
-        result_message = report_result(result)
-        print(result_message)
+        result_message = report_result(result)                                                                 # Get the result message based on if the player hit or missed a ship
+        print(result_message)                                                                                  # Print the result message 
 
-        if turns % 2 == 1: 
-            p1_shoot = current_board
-            p1_turns -= 1
-            p2_shipsLeft = ships_remaining(p1_shoot)
+        if turns % 2 == 1:                                                                                     # If the number of turns is odd (% 2 == 1), it is player 1's turn. If the number of turns is even, it is player 2's turn.
+            p1_shoot = current_board                                                                           # Set player 1's shooting board to the current board
+            p1_turns -= 1                                                                                      # Subtract 1 from player 1's turns 
+            p2_shipsLeft = ships_remaining(p1_shoot)                                                           # Calculate the number of ships left for player 2
         else: 
-            p2_shoot = current_board
-            p2_turns -= 1
-            p1_shipsLeft = ships_remaining(p2_shoot)
+            p2_shoot = current_board                                                                           # Set player 2's shooting board to the current board
+            p2_turns -= 1                                                                                      # Subtract 1 from player 2's turns
+            p1_shipsLeft = ships_remaining(p2_shoot)                                                           # Calculate the number of ships left for player 1
 
-        turns += 1
+        turns += 1                                                                                             # Add 1 to the turn counter
 
     print("Thank you for playing Dot Wars! The game is now over.")
 
@@ -480,9 +480,9 @@ def main():
 
     print(f"{p1_name} found {p1_found} of {p2_name}'s ships.\n{p2_name} found {p2_found} of {p1_name}'s ships.") 
 
-    if p1_found > p2_found:                                                                                    # If player 1 found more ships than player 2 then player 1 as the winner
-        print(f"{p1_name} is the winner!")
-    elif p2_found > p1_found:
+    if p1_found > p2_found:                                                                                    # If player 1 found more ships than player 2 then player 1 is the winner
+        print(f"{p1_name} is the winner!")                                                                      
+    elif p2_found > p1_found:                                                                                  # If player 2 found more ships than player 1 then player 2 is the winner
         print(f"{p2_name} is the winner!")
     else:
         print("No one has won. The game is a tie!")
