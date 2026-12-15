@@ -11,16 +11,19 @@
 """ 
 
 def get_category(length, height, thickness):
+    '''
+    
+    '''
     if length >= 3.5 and length <= 4.25 and height >= 3.5 and height <= 6 and thickness >= .007 and thickness <= .016:
         category = "Regular Post Card"
     elif length >= 4.25 and length <= 6 and height >= 6 and height <= 11.5 and thickness >= .007 and thickness <= .015:
         category = "Large Post Card"
-    elif length >= 3.5 and length <= 6.125 and height >= 11 and height <= 18 and thickness >= .25 and thickness <= .5:
+    elif length >= 3.5 and length <= 6.125 and height >= 5 and height <= 11.5 and thickness >= .016 and thickness <= .25:
         category = "Envelope"
     elif length >= 6.125 and length <= 24 and height >= 11 and height <= 18 and thickness >= .25 and thickness <= .5:
         category = "Large Envelope"
     elif length > 24 or height > 18 or thickness > .5:
-        size = thickness + 2*(height + length)           # CHECK IF THESE CALCULATIONS ARE CORRECT
+        size = length + 2*(height + thickness)           # CHECK IF THESE CALCULATIONS ARE CORRECT
         if size <= 84:
             category = "Package"
         elif size <= 130:
@@ -33,6 +36,9 @@ def get_category(length, height, thickness):
     return category 
 
 def get_distance(zone): # DO IT SO THAT DISTANCE ONLY TAKES IN ZONE AND THEN RUNS THROUGH THE CODE TWICE (DEPENDING ON IF ITS Z1 OR Z2) AND THEN IN MAIN YOU DO Z2 - Z1
+    '''
+
+    '''
     zone = int(zone)
     if zone >= 1 and zone <= 6999:
         zone = 1
@@ -53,6 +59,9 @@ def get_distance(zone): # DO IT SO THAT DISTANCE ONLY TAKES IN ZONE AND THEN RUN
     return zone 
 
 def get_price(category, total_distance):
+    '''
+
+    '''
 
     price = 0
 
