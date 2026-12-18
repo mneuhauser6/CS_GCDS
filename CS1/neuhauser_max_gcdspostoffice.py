@@ -1,20 +1,28 @@
 """"
-┌───────────────────────────────────────────────────────────────────────────┐
-│                                 GCDS Post Office                          │
-├───────────────────────────────────────────────────────────────────────────┤
-│ Name: Max Neuhauser                                                       │
-| Course: CS2                                                               |
-│ Log: 1.0 MN                                                               |
-| Bugs:                                                                     │
-│ Description:  source used to find out how to remove leading 0: https://stackoverflow.com/questions/53654080/remove-the-leading-zero-before-a-number-in-python                                                             |
-└───────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                         GCDS Post Office                                      │
+├───────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Name: Max Neuhauser                                                                           │
+| Course: CS2                                                                                   |
+│ Log: 1.0 MN                                                                                   |
+| Bugs:                                                                                         │
+│ Description:  source used to find out how to remove leading 0:                                |
+| https://stackoverflow.com/questions/53654080/remove-the-leading-zero-before-a-number-in-python|                                                            |
+└───────────────────────────────────────────────────────────────────────────────────────────────┘
 """ 
 
 def get_category(length, height, thickness):
     '''
-    
+    Description:
+        Calculates what category the users input (whatever they may want to ship) is associated with 
+    Args:
+        length (float): The length of the piece of mail (in inches)
+        height (float): The height of the piece of mail (in inches)
+        thickness (float): The thickness of the piece of mail (in inches)
+    Return:
+        category (string): Corresponding type of piece of mail, dependent on the measurements provided
     '''
-    if length >= 3.5 and length <= 4.25 and height >= 3.5 and height <= 6 and thickness >= .007 and thickness <= .016:
+    if length >= 3.5 and length <= 4.25 and height >= 3.5 and height <= 6 and thickness >= .007 and thickness <= .016:  # Given parameters for Regular Post Card, Large Post Card, Envelope, Large Envelope, Package, and Large Package are based on USPS mail type specifications
         category = "Regular Post Card"
     elif length >= 4.25 and length <= 6 and height >= 6 and height <= 11.5 and thickness >= .007 and thickness <= .015:
         category = "Large Post Card"
@@ -23,10 +31,10 @@ def get_category(length, height, thickness):
     elif length >= 6.125 and length <= 24 and height >= 11 and height <= 18 and thickness >= .25 and thickness <= .5:
         category = "Large Envelope"
     elif length > 24 or height > 18 or thickness > .5:
-        size = length + 2*(height + thickness)           # CHECK IF THESE CALCULATIONS ARE CORRECT
+        size = length + 2*(height + thickness)                                      
         if size <= 84:
             category = "Package"
-        elif size <= 130:
+        elif size <= 130:                                                                                               # Exceeds 84 inches but is less than or equal to 130 inches in size, it is considered a large package
             category = "Large Package"
         else:
             category = "UNMAILABLE"
@@ -35,12 +43,19 @@ def get_category(length, height, thickness):
     
     return category 
 
-def get_distance(zone): # DO IT SO THAT DISTANCE ONLY TAKES IN ZONE AND THEN RUNS THROUGH THE CODE TWICE (DEPENDING ON IF ITS Z1 OR Z2) AND THEN IN MAIN YOU DO Z2 - Z1
+def get_distance(zone): 
     '''
-
+    Description:
+        Finds the total distance between zip zones that the indicated mail type will travel 
+    Args:
+        zone (int): The zip code zone
+    Returns:
+        None: If the zone is invalid, it will print an error message and return None
+        zone (int): The corresponding zone number based on the input zip code
+    
     '''
-    zone = int(zone)
-    if zone >= 1 and zone <= 6999:
+    zone = int(zone)                                                                                                    # Converts the input zone to an integer, ensuring that it can be compared to the defined ranges for each zone.
+    if zone >= 1 and zone <= 6999:                                                                                      # Parameters for zone 1, zone 2, zone 3, zone 4, zone 5, and zone 6 are based on the USPS zip code zones
         zone = 1
     elif zone >= 7000 and zone <= 19999:
         zone = 2
@@ -60,14 +75,21 @@ def get_distance(zone): # DO IT SO THAT DISTANCE ONLY TAKES IN ZONE AND THEN RUN
 
 def get_price(category, total_distance):
     '''
-
+    Description:
+        Calculates the price for sending mail based on its category and the total distance it will travel
+    Args:
+        category (string): The category of the mail (e.g., "Regular Post Card", "Large Post Card", "Envelope", "Large Envelope", "Package", "Large Package", or "UNMAILABLE")
+        total_distance (int): The total distance between the two zip code zones
+    Return:
+        None: If the package type is UNMAILABLE, it will return None
+        price (float): The price for sending the mail
     '''
 
     price = 0
 
     if category == "Regular Post Card":
-        price = .20 + (.03 * total_distance)
-    elif category == "Large Post Card":
+        price = .20 + (.03 * total_distance)                                                                            # Price is calculated by adding the base price of the mail type to the product of the total distance and the cost per zone for that mail type
+    elif category == "Large Post Card": 
         price = .37 + (.03 * total_distance)
     elif category == "Envelope":
         price = .37 + (.04 * total_distance)
@@ -78,48 +100,31 @@ def get_price(category, total_distance):
     elif category == "Large Package":
         price = 3.95 + (.35 * total_distance)
     elif category == "UNMAILABLE":
-        print("UNMAILABLE") # DONT RETURN A PRICE FOR UNMAILABLE. CHECK IF THIS SATISFIES THAT REQUIREMENT 
+       return None  
     
     return price 
 
 def main():
     count = 0
-    while count < 4:
-        data = input("enter data").split(",")
-        length = float(data[0])
-        height = float(data[1])
+    while count < 4:                                                                                                    # Allows the user to input data for up to 4 pieces of mail. The loop will continue until the count reaches 4, at which point the program will stop.
+        data = input("enter data").split(",")                                                                           # Splits each piece of the user input at the coma
+        length = float(data[0])                                                                                         # Each input is converted into a float, meaning that the input will be converted to a floating-point number, which allows for decimal values. This is important for measurements like length, height, and thickness, which may not always be whole numbers.
+        height = float(data[1])                                                                                         # Each variable is assigned to a specific measurement based on its position in the input string. The first value corresponds to length, the second to height, the third to thickness, the fourth to zone1, and the fifth to zone2. (index)
         thickness = float(data[2])
         zone1 = float(data[3])
         zone2 = float(data[4])
 
         category = get_category(length, height, thickness)
 
-        total_distance = abs(get_distance(zone2) - get_distance(zone1))
+        total_distance = abs(get_distance(zone2) - get_distance(zone1))                                                 # Calculates the absolute difference between the two zones to determine the total distance the mail will travel. The abs() function is used to ensure that the distance is always a positive value, regardless of the order of the zones.
 
         price = get_price(category, total_distance)
-        print(price)   
 
-        count += 1                                                     # .lstrip("0") --> find out where you should place this to remove the leading 0
+        if price is None:                                                                                               # If the return is None, print UNMAILABLE
+            print("UNMAILABLE")
+        else:
+            print(f"{price:.2f}".lstrip("0"))                                                                           # Prints the price with two decimal points and no leading 0. The ":.2f" after price indicates that price should be printed with two decimal values and .lstrip removes the leading 0 through the indicated: ("0")
+
+        count += 1                                                     
 
 main()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# SEARCH UP: "number format in currency for python"
-    # length, height, thickness, zone1, zone2 = input("please enter the length, height, thickness, zone 1, and zone 2 of your object in that exact order: ").split()
-   
-     # input("please enter the zone you are sending from where you wish to send it to (eg. 02893, 08516): ")
