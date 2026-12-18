@@ -5,9 +5,10 @@
 │ Name: Max Neuhauser                                                                           │
 | Course: CS2                                                                                   |
 │ Log: 1.0 MN                                                                                   |
-| Bugs:                                                                                         │
+| Bugs: There are overlapping measurement ranges, there is no lower limit for the package       |
+|        conditions, code does not work for a non-numeric input                                 |
 │ Description:  source used to find out how to remove leading 0:                                |
-| https://stackoverflow.com/questions/53654080/remove-the-leading-zero-before-a-number-in-python|                                                            |
+| https://stackoverflow.com/questions/53654080/remove-the-leading-zero-before-a-number-in-python|                                                            
 └───────────────────────────────────────────────────────────────────────────────────────────────┘
 """ 
 
